@@ -19,7 +19,7 @@ on:
       git-ref:
         description: WLED Git ref (tag/branch/SHA) to build
         required: false
-        default: v16.0.0
+        default: v16.0.1
 
 env:
   ENV_LIST: |

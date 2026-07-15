@@ -21,7 +21,7 @@ WLED_URL     ?= https://github.com/wled/WLED.git
 # Relative path under repo root.
 WLED_DIR     ?= WLED
 CLONE_DEPTH  ?= 1
-GIT_REF      ?= v16.0.0
+GIT_REF      ?= v16.0.1
 GH_PAT       ?=
 OUT_DIR      ?= build
 
@@ -113,9 +113,9 @@ ifeq ($(strip $(PIO_ENVS)),)
 endif
 
 
-clone: ## Shallow clone WLED at a particular Git ref (tag/branch/SHA). Usage: make clone GIT_REF=v16.0.0 [GH_PAT=token]
+clone: ## Shallow clone WLED at a particular Git ref (tag/branch/SHA). Usage: make clone GIT_REF=v16.0.1 [GH_PAT=token]
 	@if [[ -z "$(GIT_REF)" ]]; then
-		echo "ERROR: missing GIT_REF. Example: make clone GIT_REF=v16.0.0"
+		echo "ERROR: missing GIT_REF. Example: make clone GIT_REF=v16.0.1"
 		exit 2
 	fi
 
@@ -142,9 +142,9 @@ clone: ## Shallow clone WLED at a particular Git ref (tag/branch/SHA). Usage: ma
 	$(MAKE) checkout GIT_REF="$(GIT_REF)" GH_PAT="$(GH_PAT)"
 
 
-checkout: ## Checkout a tag/branch/commit of existing WLED. Usage: make checkout GIT_REF=v16.0.0 [GH_PAT=token]
+checkout: ## Checkout a tag/branch/commit of existing WLED. Usage: make checkout GIT_REF=v16.0.1 [GH_PAT=token]
 	@if [[ -z "$(GIT_REF)" ]]; then
-		echo "ERROR: missing GIT_REF (tag, branch, or SHA). Example: make checkout GIT_REF=v16.0.0"
+		echo "ERROR: missing GIT_REF (tag, branch, or SHA). Example: make checkout GIT_REF=v16.0.1"
 		exit 2
 	fi
 

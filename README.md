@@ -25,7 +25,7 @@ Unofficial [WLED](https://kno.wled.ge/) builds for [QuinLED](https://quinled.inf
 1. Checkout WLED source:
 
     ```bash
-    make checkout GIT_REF="v16.0.0"
+    make checkout GIT_REF="v16.0.1"
     ```
 
 1. Prepare dependencies and toolchains:
@@ -37,13 +37,13 @@ Unofficial [WLED](https://kno.wled.ge/) builds for [QuinLED](https://quinled.inf
 1. Build all default targets:
 
     ```bash
-    make build GIT_REF="v16.0.0"
+    make build GIT_REF="v16.0.1"
     ```
 
 1. Or build one or more space-separated targets:
 
     ```bash
-    make build GIT_REF="v16.0.0" PIO_ENVS="quinled_dig2go quinled_diguno_eth_temp"
+    make build GIT_REF="v16.0.1" PIO_ENVS="quinled_dig2go quinled_diguno_eth_temp"
     ```
 
 Factory and OTA bins are emitted to `build/`.
@@ -53,5 +53,5 @@ Factory and OTA bins are emitted to `build/`.
 Factory images should be flashed at `0x0`:
 
 ```bash
-esptool.py write_flash 0x0 WLED_16.0.0_QuinLED_Dig2go.bin
+esptool.py write_flash 0x0 WLED_16.0.1_QuinLED_Dig2go.bin
 ```
