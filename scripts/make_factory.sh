@@ -6,7 +6,8 @@ if [[ "$#" -lt 1 ]]; then
   exit 2
 fi
 
-FLASH_MODE="${FLASH_MODE:-dio}"
+# Keep the target's bootloader flash mode unless explicitly overridden.
+FLASH_MODE="${FLASH_MODE:-keep}"
 FLASH_SIZE="${FLASH_SIZE:-4MB}"
 OUT_DIR="${OUT_DIR:-build}"
 GIT_REF="${GIT_REF:-}"

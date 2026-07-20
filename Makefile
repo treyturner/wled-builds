@@ -38,6 +38,11 @@ PIO_NO_ANSI ?= true
 PIO_DISABLE_PROGRESSBAR ?= true
 PIO_ENV ?= PLATFORMIO_NO_ANSI=$(PIO_NO_ANSI) PLATFORMIO_DISABLE_PROGRESSBAR=$(PIO_DISABLE_PROGRESSBAR)
 
+# Preserve the mode selected by each PlatformIO environment. Required
+# for targets like ESP32-S3 WROOM-2 boards with octal flash.
+FLASH_MODE   ?= keep
+FLASH_SIZE   ?= 4MB
+
 # Export needed values for downstream shells
 export IOT_SSID WPA_KEY GITHUB_WORKSPACE FLASH_MODE FLASH_SIZE GIT_REF OUT_DIR WLED_DIR PIO_NO_ANSI PIO_DISABLE_PROGRESSBAR
 
@@ -45,10 +50,6 @@ export IOT_SSID WPA_KEY GITHUB_WORKSPACE FLASH_MODE FLASH_SIZE GIT_REF OUT_DIR W
 WITH_BUILDER ?= cd "$(REPO_ROOT)" && WLED_DIR="$(WLED_DIR)" "$(REPO_ROOT)/scripts/with_builder.sh"
 PIO      ?= $(WITH_BUILDER) env $(PIO_ENV) pio
 ESPTOOL  := $(PIO) pkg exec -p tool-esptoolpy -- esptool.py
-
-FLASH_MODE   ?= dio
-FLASH_SIZE   ?= 4MB
-
 
 # Parse platform_override.ini [platformio] default_envs into a space-separated list.
 # Handles:
