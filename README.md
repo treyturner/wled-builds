@@ -11,6 +11,7 @@ Unofficial [WLED](https://kno.wled.ge/) builds for [QuinLED](https://quinled.inf
 
 ### Other boards
 
+- [Waveshare ESP32-S3 RGB Matrix](https://www.waveshare.com/esp32-s3-rgb-matrix.htm)
 - [Adafruit Matrix Portal S3](https://www.adafruit.com/product/5778) with HUB75 support
 - [Lilygo T7 S3](https://lilygo.cc/en-us/products/t7-s3) for MOONHUB75
 - [Ai Thinker ESP32-A1S Audio Kit](https://www.amazon.com/EC-Buying-ESP32-Audio-Kit-Development-ESP32-A1S/dp/B0B63KZ6C1) as a dedicated audio sender
