@@ -14,8 +14,8 @@ the affected HUB75 path.
 
 ### Need
 
-The Lilygo T7 S3 MoonHub75 target is intended to drive a 256x64 matrix made from
-multiple HUB75 panels. WLED v16 rejects matrix dimensions above 255 in
+The Lilygo T7 S3 MoonHub75 and Waveshare HUB75 targets can drive a 256x64 matrix
+made from multiple HUB75 panels. WLED v16 rejects matrix dimensions above 255 in
 `WS2812FX::setUpMatrix()`, which causes a valid 256-pixel-wide matrix to fall
 back to 1D mode. Once that happens, 2D-only effects and matrix behavior are not
 available even though the hardware and `MAX_LEDS` budget are otherwise valid.
@@ -36,13 +36,15 @@ checks in:
 - `wled00/data/settings_2D.htm`
 - `wled00/xml.cpp`
 
-The Lilygo build opts into `-D WLED_MAX_MATRIX_DIMENSION=256` in
-`platformio_override.ini`. `xml.cpp` exports that build-time value into the 2D
-settings JavaScript, and the page uses it for the generator and per-panel
-dimension limits. Other targets continue to use WLED's default limit.
+The custom Lilygo and Adafruit builds opt into
+`-D WLED_MAX_MATRIX_DIMENSION=256` in `platformio_override.ini`. The upstream
+Waveshare build opts in through its existing `WAVESHARE_S3_PINOUT` define.
+`xml.cpp` exports the resulting build-time value into the 2D settings
+JavaScript, and the page uses it for the generator and per-panel dimension
+limits. Other targets continue to use WLED's default limit.
 
 ### Removal Criteria
 
 This patch can be removed if upstream WLED supports 256-wide matrix dimensions
-directly, or if the Lilygo build no longer needs a 256-pixel-wide logical
+directly, or if these HUB75 builds no longer need a 256-pixel-wide logical
 matrix.

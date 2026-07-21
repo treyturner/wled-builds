@@ -30,14 +30,18 @@ diff --git a/wled00/const.h b/wled00/const.h
 index 4ef156bf0..52dadceec 100644
 --- a/wled00/const.h
 +++ b/wled00/const.h
-@@ -535,6 +535,12 @@
+@@ -535,6 +535,16 @@
    #endif
  #endif
  
 +// Maximum accepted matrix width/height. WLED defaults to 255 because some
 +// effects use 8-bit coordinate helpers; wide HUB75 builds may opt into 256.
 +#ifndef WLED_MAX_MATRIX_DIMENSION
-+  #define WLED_MAX_MATRIX_DIMENSION 255
++  #if defined(WAVESHARE_S3_PINOUT)
++    #define WLED_MAX_MATRIX_DIMENSION 256
++  #else
++    #define WLED_MAX_MATRIX_DIMENSION 255
++  #endif
 +#endif
 +
  // maximum total memory that can be used for bus-buffers and pixel buffers
