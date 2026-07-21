@@ -20,6 +20,10 @@ made from multiple HUB75 panels. WLED v16 rejects matrix dimensions above 255 in
 back to 1D mode. Once that happens, 2D-only effects and matrix behavior are not
 available even though the hardware and `MAX_LEDS` budget are otherwise valid.
 
+The HUB75 bus constructor separately rejected a display whose pixel count was
+exactly `MAX_LEDS`. A 256x64 chain is exactly the default ESP32 limit of 16,384,
+so that boundary check left the otherwise-valid Waveshare bus disabled.
+
 The same hard-coded 255 clamp is also used when loading dimensions from a
 ledmap, so ledmap-provided matrix metadata would be narrowed in the same way.
 The 2D setup page also capped each logical panel width and height input at 255,
@@ -33,6 +37,7 @@ checks in:
 
 - `wled00/FX_2Dfcn.cpp`
 - `wled00/FX_fcn.cpp`
+- `wled00/bus_manager.cpp`
 - `wled00/data/settings_2D.htm`
 - `wled00/xml.cpp`
 
@@ -43,8 +48,37 @@ Waveshare build opts in through its existing `WAVESHARE_S3_PINOUT` define.
 JavaScript, and the page uses it for the generator and per-panel dimension
 limits. Other targets continue to use WLED's default limit.
 
+For HUB75, the patch also changes the pixel-count rejection from `>= MAX_LEDS`
+to `> MAX_LEDS`, matching the global matrix and bus validation semantics and
+allowing exactly 16,384 pixels.
+
 ### Removal Criteria
 
 This patch can be removed if upstream WLED supports 256-wide matrix dimensions
 directly, or if these HUB75 builds no longer need a 256-pixel-wide logical
 matrix.
+
+## `configurable-hub75-memory.patch`
+
+### Need
+
+Large HUB75 matrices consume substantial internal RAM for their DMA framebuffer.
+Moving that framebuffer to PSRAM avoids the memory pressure, but the pinned
+driver flushes the cache after every color-plane write. Full-frame updates then
+become prohibitively slow.
+
+### Approach
+
+The patch adds two opt-in build settings to the HUB75 bus:
+
+- `WLED_HUB75_COLOR_DEPTH` controls the DMA framebuffer color depth.
+- `WLED_HUB75_LED_BUFFER_PSRAM` puts WLED's separate HUB75 staging buffer in
+  PSRAM.
+
+The Waveshare target uses a 4-bit-per-channel internal DMA framebuffer and a
+PSRAM staging buffer. Other HUB75 targets retain their existing behavior.
+
+### Removal Criteria
+
+This patch can be removed if upstream WLED exposes equivalent HUB75 color-depth
+and staging-buffer placement controls.

@@ -47,6 +47,17 @@ index 4ef156bf0..52dadceec 100644
  // maximum total memory that can be used for bus-buffers and pixel buffers
  #ifndef MAX_LED_MEMORY
    #ifdef ESP8266
+diff --git a/wled00/bus_manager.cpp b/wled00/bus_manager.cpp
+index 1ba808d..d2cdb7e 100644
+--- a/wled00/bus_manager.cpp
++++ b/wled00/bus_manager.cpp
+@@ -1005,5 +1005,5 @@ BusHub75Matrix::BusHub75Matrix(const BusConfig &bc) : Bus(bc.type, bc.start, bc.
+   DEBUGBUS_PRINTF("Length: %u\n", _len);
+-  if (this->_len >= MAX_LEDS) {
++  if (this->_len > MAX_LEDS) {
+     DEBUGBUS_PRINTLN("MatrixPanel_I2S_DMA Too many LEDS - playing safe");
+     return;
+   }
 diff --git a/wled00/data/settings_2D.htm b/wled00/data/settings_2D.htm
 index 76f84fa55..f283bdc1d 100644
 --- a/wled00/data/settings_2D.htm
