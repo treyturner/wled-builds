@@ -22,7 +22,6 @@ WLED_URL     ?= https://github.com/wled/WLED.git
 WLED_DIR     ?= WLED
 CLONE_DEPTH  ?= 1
 GIT_REF      ?= v16.0.1
-GH_PAT       ?=
 OUT_DIR      ?= build
 
 ### Env selection
@@ -114,7 +113,7 @@ ifeq ($(strip $(PIO_ENVS)),)
 endif
 
 
-clone: ## Shallow clone WLED at a particular Git ref (tag/branch/SHA). Usage: make clone GIT_REF=v16.0.1 [GH_PAT=token]
+clone: ## Shallow clone WLED at a particular Git ref (tag/branch/SHA). Usage: make clone GIT_REF=v16.0.1
 	@if [[ -z "$(GIT_REF)" ]]; then
 		echo "ERROR: missing GIT_REF. Example: make clone GIT_REF=v16.0.1"
 		exit 2
@@ -129,21 +128,14 @@ clone: ## Shallow clone WLED at a particular Git ref (tag/branch/SHA). Usage: ma
 	cd "$(WLED_DIR)"
 	git init -q
 
-	# Prepare authenticated URL if PAT provided
-	remote_url="$(WLED_URL)"
-	if [[ -n "$(GH_PAT)" && "$$remote_url" =~ ^https:// ]]; then
-		remote_url="$${remote_url#https://}"
-		remote_url="https://$(GH_PAT):x-oauth-basic@$${remote_url}"
-	fi
-
-	git remote add origin "$$remote_url"
+	git remote add origin "$(WLED_URL)"
 
 	# Reuse the same logic for tags/branches/SHA
 	cd ..
-	$(MAKE) checkout GIT_REF="$(GIT_REF)" GH_PAT="$(GH_PAT)"
+	$(MAKE) checkout GIT_REF="$(GIT_REF)"
 
 
-checkout: ## Checkout a tag/branch/commit of existing WLED. Usage: make checkout GIT_REF=v16.0.1 [GH_PAT=token]
+checkout: ## Checkout a tag/branch/commit of existing WLED. Usage: make checkout GIT_REF=v16.0.1
 	@if [[ -z "$(GIT_REF)" ]]; then
 		echo "ERROR: missing GIT_REF (tag, branch, or SHA). Example: make checkout GIT_REF=v16.0.1"
 		exit 2
@@ -158,26 +150,17 @@ checkout: ## Checkout a tag/branch/commit of existing WLED. Usage: make checkout
 		export GIT_SSH_COMMAND='ssh -oBatchMode=yes -oStrictHostKeyChecking=accept-new'
 	fi
 
-	# Use GitHub PAT for HTTPS URLs if provided
-	git_url="$(WLED_URL)"
-	if [[ -n "$(GH_PAT)" && "$$git_url" =~ ^https:// ]]; then
-		git_url="$${git_url#https://}"
-		git_url="https://$(GH_PAT):x-oauth-basic@$${git_url}"
-	fi
-
 	# Ensure repo exists
 	if [[ ! -d "$(WLED_DIR)/.git" ]]; then
 		echo "WLED not found; cloning shallow..."
-		$(MAKE) clone GIT_REF="$(GIT_REF)" GH_PAT="$(GH_PAT)"
+		$(MAKE) clone GIT_REF="$(GIT_REF)"
 		exit 0
 	fi
 
 	cd "$(WLED_DIR)"
 
-	# Update remote URL if PAT provided (for authentication to GitHub API)
-	if [[ -n "$$git_url" ]]; then
-		git remote set-url origin "$$git_url"
-	fi
+	# Replace any previously configured origin URL with the requested upstream.
+	git remote set-url origin "$(WLED_URL)"
 
 	ref="$(GIT_REF)"
 
